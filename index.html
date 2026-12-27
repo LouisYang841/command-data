@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-look="c" data-tone="b" data-bold>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="description" content="Command & Data — a standalone, touch- and keyboard-friendly frontend prototype for coding agents.">
+  <title>Command &amp; Data</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="phone.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><b>Command &amp; Data</b></div>
+    <span class="demo-tag">本地预览</span>
+  </header>
+  <div id="layout">
+    <aside>
+      <div class="asidehead"><b id="kind"></b><span id="position"></span></div>
+      <div id="objects" role="listbox" aria-label="目标数据"></div>
+    </aside>
+    <main>
+      <div id="scroll">
+        <article>
+          <div class="topic">
+            <button id="topic" title="/sessions" aria-label="切换会话"></button>
+            <span class="time">22:36</span>
+          </div>
+          <section id="info" hidden>
+            <b>工作区 · 模拟数据</b>
+            <p>~/workspace · Coder · Astra · Todo 2/4 · Queue 1 · Background 1</p>
+            <p>32% · 41k/128k · in 38k · out 3k · 64 tok/s · 72% cache hit · $0.24</p>
+            <b>命令与按键清单</b>
+            <p id="count"></p>
+            <section id="inventory"></section>
+          </section>
+          <div id="sample">
+            <div class="user">
+              <label>你</label>
+              <p>手机上点选会话时，会直接切换过去吗？</p>
+            </div>
+            <div class="answer">
+              <label>Agent</label>
+              <p>我先检查一下选中对象和提交命令的逻辑。</p>
+              <div id="tools">
+                <details>
+                  <summary><span>✓</span><code>Read</code><code>main.js</code><span>0.3s</span></summary>
+                  <pre>objects() · 列表选择与滚动</pre>
+                </details>
+                <details>
+                  <summary><span>✓</span><code>Read</code><code>phone.css</code><span>0.2s</span></summary>
+                  <pre>触屏设备使用自由滚动列表。</pre>
+                </details>
+                <details>
+                  <summary><span>✓</span><code>Search</code><code>complete() → submit()</code><span>0.1s</span></summary>
+                  <pre>补全与提交是两个独立操作。</pre>
+                </details>
+              </div>
+              <p>不会。在 <code>/sessions</code> 里点选一行，只会把会话名补到输入框。按 <strong>↵</strong> 才会切换。</p>
+              <p>想留在当前会话，点输入框左侧的 <code>〉</code> 就能恢复草稿。</p>
+            </div>
+            <div class="approval">
+              <label>◇ 请求运行</label>
+              <div><code>node --check main.js</code><span class="approve" id="approval"></span></div>
+            </div>
+          </div>
+          <div id="extra"></div>
+          <div id="activity" role="status" hidden></div>
+        </article>
+      </div>
+      <footer>
+        <button id="latest" hidden aria-label="回到最新消息">↓</button>
+        <div id="pending" hidden></div>
+        <button id="cancelEdit" hidden>取消</button>
+        <div id="files" hidden></div>
+        <input id="pickFile" type="file" multiple hidden>
+        <div id="palette" hidden>
+          <div class="palettehead"><span id="heading"></span></div>
+          <div id="choices"></div>
+        </div>
+        <div class="editor">
+          <button class="prompt" id="prompt" aria-label="聚焦输入框">
+            <svg viewBox="0 0 20 24" fill="none" aria-hidden="true">
+              <path d="M4 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="inputbox">
+            <div id="ghost" aria-hidden="true"><span id="mirror"></span><span id="suffix" title="接受补全"></span></div>
+            <textarea id="draft" aria-label="输入消息或命令" rows="1" autocapitalize="off" enterkeyhint="enter" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="输入消息，或用 / 查看命令"></textarea>
+          </div>
+          <button id="send" aria-label="提交">↑</button>
+        </div>
+        <div class="foot">
+          <button id="slash" aria-label="命令" title="命令"><span class="slash">/</span></button>
+          <button id="agent" title="/agent">Coder</button><span aria-hidden="true">·</span>
+          <button id="model" title="/model">Astra</button>
+          <button id="usage" title="/usage" aria-label="查看上下文用量 32%">32%</button>
+        </div>
+        <div id="notice" role="status"></div>
+      </footer>
+    </main>
+  </div>
+  <script src="catalog.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
